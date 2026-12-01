@@ -50,7 +50,11 @@ BehaviorTreeEngine::run(
       return BtStatus::CANCELED;
     }
 
-    result = tree->tickRoot();
+    try {
+      result = tree->tickRoot();
+    } catch (const std::exception& ex) {
+      return BtStatus::FAILED;
+    }
 
     onLoop();
 
